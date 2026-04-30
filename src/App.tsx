@@ -24,27 +24,49 @@ import { motion, AnimatePresence } from 'motion/react';
 
 // --- Components ---
 
+const ImageWithFallback = ({ src, alt, className, fallbackText }: { src: string, alt: string, className?: string, fallbackText?: string }) => {
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    // Debugging path issues
+    if (error) {
+       console.warn(`Failed to load image: ${src}. Showing fallback.`);
+    }
+  }, [error, src]);
+
+  if (error) {
+    return (
+      <div className={`flex items-center justify-center bg-police-navy/10 relative overflow-hidden ${className}`}>
+        <svg viewBox="0 0 100 100" className="w-16 h-16 opacity-20 fill-police-navy">
+          <path d="M50 5 L85 20 V50 C85 75 50 95 50 95 C50 95 15 75 15 50 V20 L50 5 Z" />
+        </svg>
+        {fallbackText && (
+          <div className="absolute inset-0 flex items-center justify-center p-4 text-center">
+            <p className="text-police-navy/60 font-marathi text-sm font-bold uppercase">{fallbackText}</p>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <img 
+      src={src} 
+      alt={alt} 
+      className={className} 
+      onError={() => setError(true)}
+      loading="lazy"
+    />
+  );
+};
+
 const Logo = ({ light = false, scrolled = false }: { light?: boolean, scrolled?: boolean }) => (
   <div className="flex items-center gap-4 group cursor-pointer">
     <div className={`transition-all duration-300 flex items-center justify-center overflow-hidden group-hover:scale-105 ${scrolled ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-36 md:h-36'}`}>
-      <img 
-        src="/logo.png" 
+      <ImageWithFallback 
+        src="logo.png" 
         alt="Astitva Academy Logo" 
         className="w-full h-full object-contain"
-        onError={(e) => {
-          // Simulated fallback matching the "Professional Polish" design
-          const target = e.target as HTMLImageElement;
-          target.style.display = 'none';
-          const parent = target.parentElement;
-          if (parent) {
-            parent.innerHTML = `
-              <svg viewBox="0 0 100 100" class="w-full h-full fill-[#1a237e]">
-                <path d="M50 5 L85 20 V50 C85 75 50 95 50 95 C50 95 15 75 15 50 V20 L50 5 Z" />
-                <text x="50%" y="65%" text-anchor="middle" fill="white" font-weight="bold" font-size="35">A</text>
-              </svg>
-            `;
-          }
-        }}
       />
     </div>
     <div className="flex flex-col">
@@ -142,6 +164,10 @@ const SectionHeading = ({ primary, secondary, light = false }: { primary: string
 );
 
 export default function App() {
+  useEffect(() => {
+    console.log("Astitva Academy App Mounted Successfully.");
+  }, []);
+
   return (
     <div className="min-h-screen bg-white">
       <header className="relative">
@@ -150,19 +176,15 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-start overflow-hidden pt-32 md:pt-40">
-        {/* Background Overlay */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-police-navy via-police-navy/70 to-transparent z-10"></div>
-          {/* Using a placeholder high-res training background */}
-          <img 
-            src="/police_1.jpg" 
-            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
-            alt="Academy Training"
-            onError={(e) => {
-              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1594911772124-d1a999cb0070?auto=format&fit=crop&q=80&w=2000';
-            }}
-          />
-        </div>
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-gradient-to-r from-police-navy via-police-navy/70 to-transparent z-10"></div>
+            <ImageWithFallback 
+              src="police_1.jpg" 
+              className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+              alt="Academy Training"
+              fallbackText="Astitva Academy Training"
+            />
+          </div>
 
         <motion.div 
           initial={{ opacity: 0, x: -30 }}
@@ -269,13 +291,11 @@ export default function App() {
             <div className="absolute -top-6 -left-6 w-32 h-32 bg-police-saffron opacity-20 rounded-full blur-3xl"></div>
             <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-police-navy opacity-10 rounded-full blur-3xl"></div>
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] md:aspect-square">
-              <img 
-                src="/umesh_pawar.jpeg" 
+              <ImageWithFallback 
+                src="umesh_pawar.jpeg" 
                 alt="Director Umesh Pawar"
                 className="w-full h-full object-cover transition-all duration-700"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=1000';
-                }}
+                fallbackText="Umesh Pawar"
               />
             </div>
           </motion.div>
@@ -371,13 +391,11 @@ export default function App() {
               whileInView={{ opacity: 1, x: 0 }}
               className="relative rounded-[40px] overflow-hidden shadow-2xl h-[400px] md:h-[600px] group"
             >
-              <img 
-                src="/celebrate_1.jpeg" 
+              <ImageWithFallback 
+                src="celebrate_1.jpeg" 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt="Group Celebration"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&q=80&w=1200';
-                }}
+                fallbackText="Celebration"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-police-navy/90 via-transparent to-transparent flex flex-col justify-end p-10">
                 <span className="text-police-saffron font-bold text-sm tracking-widest mb-2">MEGA SELECTION 2026</span>
@@ -392,13 +410,11 @@ export default function App() {
                 whileInView={{ opacity: 1, x: 0 }}
                 className="relative rounded-[40px] overflow-hidden shadow-xl h-[190px] md:h-[285px] group"
               >
-                <img 
-                  src="/celebrate_2.jpeg" 
+                <ImageWithFallback 
+                  src="celebrate_2.jpeg" 
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                   alt="Training Group"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1523247530039-2646e27ec9f4?auto=format&fit=crop&q=80&w=800';
-                  }}
+                  fallbackText="Ground Team"
                 />
                 <div className="absolute inset-0 bg-police-navy/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                    <p className="text-white font-marathi text-2xl font-bold">मैदान सराव टीम</p>
@@ -410,13 +426,11 @@ export default function App() {
                 transition={{ delay: 0.1 }}
                 className="relative rounded-[40px] overflow-hidden shadow-xl h-[190px] md:h-[285px] group"
               >
-                <img 
-                  src="/celebrate_3.jpeg" 
+                <ImageWithFallback 
+                  src="celebrate_3.jpeg" 
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                   alt="Study Group"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800';
-                  }}
+                  fallbackText="Study Batch"
                 />
                 <div className="absolute inset-0 bg-police-navy/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                    <p className="text-white font-marathi text-2xl font-bold">अभ्याविका बॅच</p>
@@ -427,13 +441,13 @@ export default function App() {
 
           <div className="columns-1 sm:columns-2 lg:columns-4 gap-4 space-y-4">
             {[
-              { url: '/celebrate_4.jpeg', title: 'Director Guidance' },
-              { url: '/celebrate_5.jpeg', title: 'Morning Drills' },
-              { url: '/celebrate_6.jpeg', title: 'Group Exercise' },
-              { url: '/celebrate_7.jpeg', title: 'Success Team' },
-              { url: '/celebrate_8.jpeg', title: 'Training Session' },
-              { url: '/celebrate_9.jpeg', title: 'Success Celebration' },
-              { url: '/celebrate_10.jpeg', title: 'Academy Joy' },
+              { url: 'celebrate_4.jpeg', title: 'Director Guidance' },
+              { url: 'celebrate_5.jpeg', title: 'Morning Drills' },
+              { url: 'celebrate_6.jpeg', title: 'Group Exercise' },
+              { url: 'celebrate_7.jpeg', title: 'Success Team' },
+              { url: 'celebrate_8.jpeg', title: 'Training Session' },
+              { url: 'celebrate_9.jpeg', title: 'Success Celebration' },
+              { url: 'celebrate_10.jpeg', title: 'Academy Joy' },
             ].map((img, i) => (
               <motion.div 
                 key={i}
@@ -442,13 +456,11 @@ export default function App() {
                 transition={{ delay: i * 0.1 }}
                 className="relative group rounded-3xl overflow-hidden shadow-md border-2 border-white"
               >
-                <img 
+                <ImageWithFallback 
                   src={img.url} 
                   alt={img.title}
                   className="w-full h-full object-cover grayscale-0 group-hover:grayscale transition-all duration-300"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-${1517836357463 + i}-d25dfeac3438?auto=format&fit=crop&q=80&w=800`;
-                  }}
+                  fallbackText="Academy Joy"
                 />
                 <div className="absolute inset-0 bg-police-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-6">
                   <p className="text-white font-marathi text-lg font-bold text-center">{img.title}</p>
@@ -524,10 +536,10 @@ export default function App() {
           <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
             <div className="space-y-4 pt-12">
               <div className="rounded-3xl overflow-hidden h-[300px] shadow-lg group">
-                <img src="/running.webp" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Running Training" />
+                <ImageWithFallback src="running.webp" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Running Training" fallbackText="Running" />
               </div>
               <div className="rounded-3xl overflow-hidden h-[200px] shadow-lg relative group">
-                <img src="/long_jump.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Long Jump" />
+                <ImageWithFallback src="long_jump.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Long Jump" fallbackText="Long Jump" />
                 <div className="absolute inset-0 bg-police-navy/60 flex items-center justify-center p-8">
                   <span className="text-white font-marathi text-3xl text-center font-bold">१००% निकाल<br/>देणारी संस्था</span>
                 </div>
@@ -535,13 +547,13 @@ export default function App() {
             </div>
             <div className="space-y-4">
               <div className="rounded-3xl overflow-hidden h-[200px] shadow-lg relative group">
-                <img src="/police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" />
+                <ImageWithFallback src="police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" fallbackText="Recruitment" />
                 <div className="absolute inset-0 bg-gradient-to-t from-police-navy/60 to-transparent flex items-end p-6">
                   <p className="text-white font-marathi text-xl font-bold">पोलीस भरती तयारी</p>
                 </div>
               </div>
               <div className="rounded-3xl overflow-hidden h-[300px] shadow-lg relative group">
-                <img src="/golafek_1.jfif" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Gola Fek Training" />
+                <ImageWithFallback src="golafek_1.jfif" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Gola Fek Training" fallbackText="Gola Fek" />
                 <div className="absolute inset-0 bg-gradient-to-t from-police-navy/60 to-transparent flex items-end p-6">
                   <p className="text-white font-marathi text-2xl font-bold">गोळाफेक सराव</p>
                 </div>
