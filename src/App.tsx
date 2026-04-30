@@ -64,7 +64,7 @@ const Logo = ({ light = false, scrolled = false }: { light?: boolean, scrolled?:
   <div className="flex items-center gap-4 group cursor-pointer">
     <div className={`transition-all duration-300 flex items-center justify-center overflow-hidden group-hover:scale-105 ${scrolled ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-36 md:h-36'}`}>
       <ImageWithFallback 
-        src="logo.png" 
+        src="/logo.png" 
         alt="Astitva Academy Logo" 
         className="w-full h-full object-contain"
       />
@@ -164,10 +164,6 @@ const SectionHeading = ({ primary, secondary, light = false }: { primary: string
 );
 
 export default function App() {
-  useEffect(() => {
-    console.log("Astitva Academy App Mounted Successfully.");
-  }, []);
-
   return (
     <div className="min-h-screen bg-white">
       <header className="relative">
@@ -179,7 +175,7 @@ export default function App() {
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-gradient-to-r from-police-navy via-police-navy/70 to-transparent z-10"></div>
             <ImageWithFallback 
-              src="police_1.jpg" 
+              src="/police_1.jpg" 
               className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
               alt="Academy Training"
               fallbackText="Astitva Academy Training"
@@ -292,7 +288,7 @@ export default function App() {
             <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-police-navy opacity-10 rounded-full blur-3xl"></div>
             <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] md:aspect-square">
               <ImageWithFallback 
-                src="umesh_pawar.jpeg" 
+                src="/umesh_pawar.jpeg" 
                 alt="Director Umesh Pawar"
                 className="w-full h-full object-cover transition-all duration-700"
                 fallbackText="Umesh Pawar"
@@ -392,7 +388,7 @@ export default function App() {
               className="relative rounded-[40px] overflow-hidden shadow-2xl h-[400px] md:h-[600px] group"
             >
               <ImageWithFallback 
-                src="celebrate_1.jpeg" 
+                src="/celebrate_1.jpeg" 
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 alt="Group Celebration"
                 fallbackText="Celebration"
@@ -411,7 +407,7 @@ export default function App() {
                 className="relative rounded-[40px] overflow-hidden shadow-xl h-[190px] md:h-[285px] group"
               >
                 <ImageWithFallback 
-                  src="celebrate_2.jpeg" 
+                  src="/celebrate_2.jpeg" 
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                   alt="Training Group"
                   fallbackText="Ground Team"
@@ -427,7 +423,7 @@ export default function App() {
                 className="relative rounded-[40px] overflow-hidden shadow-xl h-[190px] md:h-[285px] group"
               >
                 <ImageWithFallback 
-                  src="celebrate_3.jpeg" 
+                  src="/celebrate_3.jpeg" 
                   className="w-full h-full object-cover transition-transform group-hover:scale-105"
                   alt="Study Group"
                   fallbackText="Study Batch"
@@ -441,13 +437,13 @@ export default function App() {
 
           <div className="columns-1 sm:columns-2 lg:columns-4 gap-4 space-y-4">
             {[
-              { url: 'celebrate_4.jpeg', title: 'Director Guidance' },
-              { url: 'celebrate_5.jpeg', title: 'Morning Drills' },
-              { url: 'celebrate_6.jpeg', title: 'Group Exercise' },
-              { url: 'celebrate_7.jpeg', title: 'Success Team' },
-              { url: 'celebrate_8.jpeg', title: 'Training Session' },
-              { url: 'celebrate_9.jpeg', title: 'Success Celebration' },
-              { url: 'celebrate_10.jpeg', title: 'Academy Joy' },
+              { url: '/celebrate_4.jpeg', title: 'Director Guidance' },
+              { url: '/celebrate_5.jpeg', title: 'Morning Drills' },
+              { url: '/celebrate_6.jpeg', title: 'Group Exercise' },
+              { url: '/celebrate_7.jpeg', title: 'Success Team' },
+              { url: '/celebrate_8.jpeg', title: 'Training Session' },
+              { url: '/celebrate_9.jpeg', title: 'Success Celebration' },
+              { url: '/celebrate_10.jpeg', title: 'Academy Joy' },
             ].map((img, i) => (
               <motion.div 
                 key={i}
@@ -536,10 +532,10 @@ export default function App() {
           <div className="w-full md:w-1/2 grid grid-cols-2 gap-4">
             <div className="space-y-4 pt-12">
               <div className="rounded-3xl overflow-hidden h-[300px] shadow-lg group">
-                <ImageWithFallback src="running.webp" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Running Training" fallbackText="Running" />
+                <ImageWithFallback src="/running.webp" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Running Training" fallbackText="Running" />
               </div>
               <div className="rounded-3xl overflow-hidden h-[200px] shadow-lg relative group">
-                <ImageWithFallback src="long_jump.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Long Jump" fallbackText="Long Jump" />
+                <ImageWithFallback src="/long_jump.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Long Jump" fallbackText="Long Jump" />
                 <div className="absolute inset-0 bg-police-navy/60 flex items-center justify-center p-8">
                   <span className="text-white font-marathi text-3xl text-center font-bold">१००% निकाल<br/>देणारी संस्था</span>
                 </div>
@@ -547,13 +543,13 @@ export default function App() {
             </div>
             <div className="space-y-4">
               <div className="rounded-3xl overflow-hidden h-[200px] shadow-lg relative group">
-                <ImageWithFallback src="police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" fallbackText="Recruitment" />
+                <ImageWithFallback src="/police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" fallbackText="Recruitment" />
                 <div className="absolute inset-0 bg-gradient-to-t from-police-navy/60 to-transparent flex items-end p-6">
                   <p className="text-white font-marathi text-xl font-bold">पोलीस भरती तयारी</p>
                 </div>
               </div>
               <div className="rounded-3xl overflow-hidden h-[300px] shadow-lg relative group">
-                <ImageWithFallback src="golafek_1.jfif" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Gola Fek Training" fallbackText="Gola Fek" />
+                <ImageWithFallback src="/golafek_1.jfif" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Gola Fek Training" fallbackText="Gola Fek" />
                 <div className="absolute inset-0 bg-gradient-to-t from-police-navy/60 to-transparent flex items-end p-6">
                   <p className="text-white font-marathi text-2xl font-bold">गोळाफेक सराव</p>
                 </div>
