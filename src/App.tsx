@@ -28,7 +28,7 @@ const Logo = ({ light = false, scrolled = false }: { light?: boolean, scrolled?:
   <div className="flex items-center gap-4 group cursor-pointer">
     <div className={`transition-all duration-300 flex items-center justify-center overflow-hidden group-hover:scale-105 ${scrolled ? 'w-20 h-20 md:w-24 md:h-24' : 'w-28 h-28 md:w-36 md:h-36'}`}>
       <img 
-        src="/logo.png-removebg-preview.png" 
+        src="/logo.png" 
         alt="Astitva Academy Logo" 
         className="w-full h-full object-contain"
         onError={(e) => {
@@ -535,7 +535,7 @@ export default function App() {
             </div>
             <div className="space-y-4">
               <div className="rounded-3xl overflow-hidden h-[200px] shadow-lg relative group">
-                <img src="/Police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" />
+                <img src="/police-recruitment-a_d.jpg" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Police Recruitment" />
                 <div className="absolute inset-0 bg-gradient-to-t from-police-navy/60 to-transparent flex items-end p-6">
                   <p className="text-white font-marathi text-xl font-bold">पोलीस भरती तयारी</p>
                 </div>
